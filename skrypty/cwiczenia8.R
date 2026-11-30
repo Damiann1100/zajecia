@@ -19,3 +19,11 @@ wflow_git_remote(
   repo = "zajecia",
   action = "set_url"
 )
+getwd()
+
+wflow_publish(c("analysis/_site.yml", "analysis/cv.Rmd"), "Dodanie CV")
+wflow_git_push()
+wflow_build()
+wflow_publish()
+wflow_status()
+wflow_build("analysis/cv.Rmd", republish = TRUE)
