@@ -12,7 +12,7 @@ navbar:
   - text: cv
     href: cv.html
   - text: prezentacja
-    href: prezentacja/prezentacja.html
+    href: prezentacja.html
 output:
   workflowr::wflow_html:
     toc: yes
