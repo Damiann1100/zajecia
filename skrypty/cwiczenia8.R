@@ -35,3 +35,14 @@ wflow_start(
 )
 
 wflow_publish("analysis/_site.yml", "Dodanie prezentacji")
+
+workflowr::wflow_build()
+dir.create("docs/prezentacja", recursive = TRUE, showWarnings = FALSE)
+file.copy(
+  from = "analysis/prezentacja/prezentacja.html",
+  to = "docs/prezentacja/prezentacja.html",
+  overwrite = TRUE
+)
+
+setwd("C:/Users/Damian/Desktop/Zajęcia/R/Nowaczyk/workflowr")
+workflowr::wflow_build(republish = TRUE)
