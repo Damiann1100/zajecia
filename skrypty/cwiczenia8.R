@@ -27,3 +27,11 @@ wflow_build()
 wflow_publish()
 wflow_status()
 wflow_build("analysis/cv.Rmd", republish = TRUE)
+
+wflow_start(
+  directory = "C:/Users/Damian/Desktop/Zajęcia/R/Nowaczyk/workflowr",
+  name = "zajecia",
+  existing = TRUE
+)
+
+wflow_publish("analysis/_site.yml", "Dodanie prezentacji")
