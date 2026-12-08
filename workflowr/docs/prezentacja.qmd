@@ -133,3 +133,12 @@ Dane pochodzą z lat 1999–2008.
 -   Wszystkie wymagania z ćwiczenia są spełnione.
 
 # Literatura
+
+---
+title: "Spalanie aut w zbiorze mpg"
+author: "Damian Nowaczyk"
+date: "2026-12-08"
+format:
+  revealjs:
+    footer: '<a href="index.html">← Powrót do strony głównej (zajecia)</a>'
+---
