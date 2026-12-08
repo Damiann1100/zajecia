@@ -34,7 +34,7 @@ wflow_start(
   existing = TRUE
 )
 
-wflow_publish("analysis/_site.yml", "Dodanie prezentacji")
+wflow_publish(republish=TRUE)
 
 workflowr::wflow_build()
 dir.create("docs/prezentacja", recursive = TRUE, showWarnings = FALSE)
