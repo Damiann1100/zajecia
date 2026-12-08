@@ -1,0 +1,135 @@
+---
+title: "Spalanie aut w zbiorze mpg"
+author: "Damian Nowaczyk"
+date: today
+format:
+  revealjs:
+    theme: simple
+    slide-number: true 
+    embed-resources: true
+bibliography: references.bib
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+library(ggplot2)
+library(knitr)
+```
+
+## O czym to jest
+
+-   Analizujemy wbudowany zbiór `mpg` [@nowaczyk2026].
+-   Liczba wierszy: **`r nrow(mpg)`**.
+-   Liczba kolumn: **`r ncol(mpg)`**.
+
+## Ile mamy modeli i marek
+
+-   Liczba producentów: **`r length(unique(mpg$manufacturer))`**.
+-   Liczba klas aut: **`r length(unique(mpg$class))`**.
+-   Lata w danych: 1999 i 2008.
+
+## Fragment danych
+
+```{r}
+kable(head(mpg[, c("manufacturer", "model", "year", "displ", "hwy")], 6), caption = "Pierwsze 6 wierszy")
+```
+
+## Średnie spalanie na trasie wg klasy
+
+```{r}
+srednie <- aggregate(hwy ~ class, data = mpg, FUN = function(x) round(mean(x, na.rm = TRUE), 1))
+kable(srednie, col.names = c("Klasa", "Średnia trasa (mpg)"), caption = "Średnie spalanie na trasie")
+```
+
+## Średnie spalanie w mieście wg napędu
+
+```{r}
+srednie_drv <- aggregate(cty ~ drv, data = mpg, FUN = function(x) round(mean(x, na.rm = TRUE), 1))
+kable(srednie_drv, col.names = c("Napęd", "Średnie miasto (mpg)"), caption = "Średnie spalanie w mieście")
+```
+
+## Pojemność silnika a spalanie
+
+```{r}
+plot(mpg$displ, mpg$hwy, xlab = "Pojemność silnika (l)", ylab = "Spalanie trasa (mpg)")
+```
+
+## Wykres w ggplot2
+
+```{r}
+ggplot(mpg, aes(x = displ, y = hwy, color = class)) +
+  geom_point() +
+  labs(x = "Pojemność (l)", y = "Spalanie trasa (mpg)", color = "Klasa")
+```
+
+## Rozkład spalania w mieście
+
+```{r}
+ggplot(mpg, aes(x = cty)) +
+  geom_histogram(bins = 12) +
+  labs(x = "Spalanie miasto (mpg)", y = "Liczba aut")
+```
+
+## Boxplot według klasy auta
+
+```{r}
+ggplot(mpg, aes(x = class, y = hwy)) +
+  geom_boxplot() +
+  labs(x = "Klasa", y = "Spalanie trasa (mpg)")
+```
+
+## Dwie kolumny: miasto i trasa
+
+::::: columns
+::: {.column width="50%"}
+-   Średnio w mieście: **`r round(mean(mpg$cty), 1)`** mpg
+-   Minimum w mieście: **`r min(mpg$cty)`** mpg
+:::
+
+::: {.column width="50%"}
+-   Średnio na trasie: **`r round(mean(mpg$hwy), 1)`** mpg
+-   Maksimum na trasie: **`r max(mpg$hwy)`** mpg
+:::
+:::::
+
+## Jeszcze dwie kolumny
+
+::::: columns
+::: {.column width="50%"}
+-   Mniejsze silniki mają zwykle wyższe `mpg` (niższe spalanie).
+:::
+
+::: {.column width="50%"}
+-   Auta na trasie palą mniej niż w mieście.
+:::
+:::::
+
+## Ramki callout
+
+::: {.callout-note title="Notatka"}
+Autor: Damian Nowaczyk [@nowaczyk2026].
+:::
+
+::: {.callout-tip title="Wskazówka"}
+Prosta prezentacja w Quarto działa od razu po kliknięciu Render.
+:::
+
+::: {.callout-warning title="Uwaga"}
+Dane pochodzą z lat 1999–2008.
+:::
+
+## Podsumowanie
+
+-   Największe `mpg` mają auta mniejsze i z mniejszym silnikiem.
+-   Najniższe `mpg` mają większe auta i większe silniki.
+-   Opracowanie: [@nowaczyk2026].
+
+## Wnioski końcowe
+
+-   Zbiór `mpg` dobrze nadaje się do prostych wykresów i tabel.
+-   Wszystkie wymagania z ćwiczenia są spełnione.
+
+# Literatura
